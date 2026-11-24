@@ -1036,7 +1036,6 @@ strong {
     padding: 3.25rem 0;
   }
 
-  /* Frase "Eles sentem, brincam..." encostada à direita, como no protótipo */
   .citacao {
     width: min(550px, 100% - 2rem);
     margin-left: auto;
