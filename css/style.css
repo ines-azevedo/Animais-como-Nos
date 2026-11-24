@@ -1,12 +1,12 @@
-/* Fonte Outfit (Google Fonts) */
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap");
-
 /* ==========================================================
    Animais Como Nós
    Projeto académico
    Inês Azevedo, 2026
    ========================================================== */
 
+
+/* Fonte Outfit (Google Fonts) */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap");
 
 /* ---------- 1. Variáveis ---------- */
 
@@ -850,8 +850,105 @@ strong {
 }
 
 
+
+/* ---------- 12. Página Notícias ---------- */
+
+/* Etiquetas das notícias (azul no modo claro, bege no escuro) */
+.etiqueta--noticia {
+  border-color: var(--cor-pilula);
+  color: var(--cor-pilula);
+}
+
+.etiqueta--cheia {
+  background-color: var(--cor-pilula);
+  color: var(--cor-fundo);
+}
+
+/* Filtro das notícias (os botões são os mesmos da página Adotar, secção 10) */
+.lista-noticias:has(#filtro-eventos:checked) [data-tipo]:not([data-tipo="evento"]),
+.lista-noticias:has(#filtro-adocoes:checked) [data-tipo]:not([data-tipo="adocao"]),
+.lista-noticias:has(#filtro-campanhas:checked) [data-tipo]:not([data-tipo="campanha"]),
+.lista-noticias:has(#filtro-resgates:checked) [data-tipo]:not([data-tipo="resgate"]) {
+  display: none;
+}
+
+/* Cartão horizontal (destaque e newsletter): imagem + texto.
+   No telemóvel ficam um por cima do outro; no computador lado a lado (secção 13). */
+.cartao--horizontal {
+  display: grid;
+  overflow: hidden;
+}
+
+.cartao--horizontal .cartao__imagem {
+  height: 100%;
+  min-height: 250px;
+}
+
+.cartao--horizontal .cartao__corpo {
+  justify-content: center;
+}
+
+.cartao__data {
+  margin-bottom: 1rem;
+  font-size: var(--tamanho-texto);
+  font-weight: 700;
+}
+
+/* Cartões das notícias */
+.cartao--noticia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2.5rem 2.25rem;
+}
+
+.cartao--noticia .etiqueta {
+  margin-bottom: 1rem;
+}
+
+/* Texto que aparece com "Saber mais" (collapse do Bootstrap) */
+.mais-texto {
+  padding-top: 1rem;
+}
+
+/* Campo de email da newsletter */
+.campo label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--cor-destaque);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: color 0.5s ease-in-out;
+}
+
+.campo .form-control {
+  min-height: 50px;
+  padding: 0.6rem 1.75rem;
+  border: var(--contorno);
+  border-radius: var(--raio);
+  background-color: transparent;
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: 1rem;
+  transition: var(--transicao-modo);
+}
+
+.campo .form-control::placeholder {
+  color: var(--cor-texto);
+  opacity: 0.75;
+}
+
+.campo .form-control:focus {
+  border-color: var(--cor-contorno);
+  background-color: transparent;
+  color: var(--cor-texto);
+  box-shadow: 0 0 0 4px var(--cor-foco);
+}
+
+
 /* ==========================================================
-   12. Ecrãs maiores
+   13. Ecrãs maiores
    ========================================================== */
 
 /* A partir de 768px (tablet) */
@@ -953,6 +1050,20 @@ strong {
   .modal {
     --bs-modal-padding: 2.5rem;
     --bs-modal-header-padding: 2.5rem 2.5rem 0.5rem;
+  }
+
+  /* Página Notícias */
+  .cartao--horizontal {
+    grid-template-columns: 550fr 690fr;
+  }
+
+  .cartao--horizontal .cartao__imagem {
+    border-bottom: 0;
+    border-right: var(--contorno);
+  }
+
+  .cartao--horizontal .cartao__corpo {
+    padding: 3rem;
   }
 
 }

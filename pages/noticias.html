@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notícias — Animais Como Nós</title>
+    <meta name="description" content="Resgates, adoções, campanhas e eventos da associação. Proposta de redesign do website da associação Animais Como Nós.">
+
+    <!-- Bootstrap e CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="cabecalho">
+        <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">
+                    <img class="logo so-claro" src="../img/logo/logo-acn-claro.svg" alt="Animais Como Nós — página inicial"
+                        width="165" height="78">
+                    <img class="logo so-escuro" src="../img/logo/logo-acn-escuro.svg"
+                        alt="Animais Como Nós — página inicial" width="165" height="78">
+                </a>
+
+                <div class="cabecalho__acoes order-lg-last">
+                    <button class="tema-botao" type="button" aria-pressed="false" aria-label="Ativar modo escuro">
+                        <span class="tema-botao__bola">
+                            <img class="icone-sol" src="../img/icones/claro.svg" alt="" width="20" height="20">
+                            <img class="icone-lua" src="../img/icones/escuro.svg" alt="" width="20" height="20">
+                        </span>
+                    </button>
+                    <a class="botao botao--primario botao--pequeno d-none d-lg-inline-flex"
+                        href="ajudar.html#donativos">Doar</a>
+                    <button class="navbar-toggler menu-botao" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav mx-lg-auto">
+                        <li class="nav-item"><a class="nav-link" href="adotar.html">Adotar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ajudar.html">Como ajudar</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="noticias.html">Notícias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contactos.html">Contactos</a></li>
+                        <li class="nav-item d-lg-none"><a class="botao botao--primario mt-2"
+                                href="ajudar.html#donativos">Doar</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ========== TOPO ========== -->
+        <section class="pagina-topo pb-0" aria-labelledby="titulo-pagina">
+            <div class="container">
+                <h1 class="titulo" id="titulo-pagina">Notícias <br>e eventos</h1>
+                <p class="texto-grande">Resgates, adoções, campanhas e tudo o que vai acontecendo na associação.</p>
+            </div>
+        </section>
+
+        <!-- ========== DESTAQUE ========== -->
+        <section class="seccao" aria-labelledby="titulo-destaque">
+            <div class="container">
+                <article class="cartao cartao--horizontal">
+                    <img class="cartao__imagem" src="../img/fotos/destaque.png" alt="Gato branco e laranja a lamber o focinho, sobre fundo rosa" width="550" height="395">
+                    <div class="cartao__corpo">
+                        <div class="etiquetas">
+                            <span class="etiqueta etiqueta--noticia etiqueta--cheia">Destaque</span>
+                            <span class="etiqueta etiqueta--noticia">Evento</span>
+                        </div>
+                        <h2 class="cartao__titulo mb-1" id="titulo-destaque">Feira de adoção de Natal</h2>
+                        <p class="cartao__data"><time datetime="2026-12-12T10:00">Sábado, 12 de dezembro de 2026 · 10h às 13h</time></p>
+                        <p class="texto-grande">Uma manhã para conhecer os nossos cães e gatos, falar com os voluntários e tirar todas as dúvidas sobre a adoção. Haverá ainda uma banca de recolha de ração.</p>
+                        <div class="collapse" id="mais-destaque">
+                            <p class="texto-grande">A entrada é livre. Se já tem um animal em mente, fale connosco antes para combinarmos a melhor hora.</p>
+                        </div>
+                        <div>
+                            <button class="botao botao--contorno botao--estreito" type="button" data-bs-toggle="collapse" data-bs-target="#mais-destaque" aria-expanded="false" aria-controls="mais-destaque">Ler mais <span class="visually-hidden">sobre a feira de adoção de Natal</span></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== TODAS AS NOTÍCIAS (com filtro só em CSS) ========== -->
+        <section class="lista-noticias pb-5" aria-labelledby="titulo-todas">
+            <div class="container">
+                <h2 class="titulo" id="titulo-todas">Todas as notícias</h2>
+
+                <fieldset class="filtros">
+                    <legend class="visually-hidden">Mostrar notícias</legend>
+                    <input type="radio" name="filtro-tipo" id="filtro-todas" checked>
+                    <label for="filtro-todas">Todos</label>
+                    <input type="radio" name="filtro-tipo" id="filtro-eventos">
+                    <label for="filtro-eventos">Eventos</label>
+                    <input type="radio" name="filtro-tipo" id="filtro-adocoes">
+                    <label for="filtro-adocoes">Adoções</label>
+                    <input type="radio" name="filtro-tipo" id="filtro-campanhas">
+                    <label for="filtro-campanhas">Campanhas</label>
+                    <input type="radio" name="filtro-tipo" id="filtro-resgates">
+                    <label for="filtro-resgates">Resgates</label>
+                </fieldset>
+
+                <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 g-xl-5 lista-limpa">
+                    <li class="col" data-tipo="adocao">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Adoção</span>
+                            <h3 class="cartao__titulo">A Faísca já tem família</h3>
+                            <p class="cartao__texto">Depois de seis meses connosco, a Faísca foi adotada por uma família com um quintal enorme.</p>
+                            <div class="collapse" id="mais-faisca">
+                                <p class="cartao__texto mais-texto">A família já nos enviou as primeiras fotografias: a Faísca passa os dias a correr no quintal e as noites no sofá.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-faisca" aria-expanded="false" aria-controls="mais-faisca">Saber mais <span class="visually-hidden">sobre: A Faísca já tem família</span></button>
+                        </article>
+                    </li>
+                    <li class="col" data-tipo="resgate">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Resgate</span>
+                            <h3 class="cartao__titulo">Ninhada resgatada a tempo</h3>
+                            <p class="cartao__texto">Quatro gatinhos foram recolhidos de um armazém abandonado e estão a recuperar em acolhimento.</p>
+                            <div class="collapse" id="mais-ninhada">
+                                <p class="cartao__texto mais-texto">Assim que estiverem vacinados e esterilizados, os quatro irmãos ficam disponíveis para adoção.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-ninhada" aria-expanded="false" aria-controls="mais-ninhada">Saber mais <span class="visually-hidden">sobre: Ninhada resgatada a tempo</span></button>
+                        </article>
+                    </li>
+                    <li class="col" data-tipo="campanha">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Campanha</span>
+                            <h3 class="cartao__titulo">Recolha de ração para o inverno</h3>
+                            <p class="cartao__texto">Durante este mês recolhemos ração, mantas e caminhas para os dias mais frios.</p>
+                            <div class="collapse" id="mais-racao">
+                                <p class="cartao__texto mais-texto">Pode deixar os seus donativos no abrigo, durante o horário de visitas.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-racao" aria-expanded="false" aria-controls="mais-racao">Saber mais <span class="visually-hidden">sobre: Recolha de ração para o inverno</span></button>
+                        </article>
+                    </li>
+                    <li class="col" data-tipo="evento">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Evento</span>
+                            <h3 class="cartao__titulo">Feira de adoção de outono</h3>
+                            <p class="cartao__texto">Sete animais encontraram família numa manhã cheia de visitas e muita conversa.</p>
+                            <div class="collapse" id="mais-feira-outono">
+                                <p class="cartao__texto mais-texto">Obrigado a todos os voluntários e visitantes que tornaram esta manhã possível.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-feira-outono" aria-expanded="false" aria-controls="mais-feira-outono">Saber mais <span class="visually-hidden">sobre: Feira de adoção de outono</span></button>
+                        </article>
+                    </li>
+                    <li class="col" data-tipo="campanha">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Campanha</span>
+                            <h3 class="cartao__titulo">Mês da esterilização</h3>
+                            <p class="cartao__texto">Campanha de sensibilização sobre a importância de esterilizar para reduzir o abandono.</p>
+                            <div class="collapse" id="mais-esterilizacao">
+                                <p class="cartao__texto mais-texto">Esterilizar evita ninhadas indesejadas e é a forma mais eficaz de combater o abandono.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-esterilizacao" aria-expanded="false" aria-controls="mais-esterilizacao">Saber mais <span class="visually-hidden">sobre: Mês da esterilização</span></button>
+                        </article>
+                    </li>
+                    <li class="col" data-tipo="adocao">
+                        <article class="cartao cartao--noticia">
+                            <span class="etiqueta etiqueta--noticia">Adoção</span>
+                            <h3 class="cartao__titulo">A Malhada foi para Lisboa</h3>
+                            <p class="cartao__texto">A Malhada, uma gata sénior, ganhou um sofá só para ela e uma família que a adora.</p>
+                            <div class="collapse" id="mais-malhada">
+                                <p class="cartao__texto mais-texto">A adoção de animais seniores é sempre uma alegria especial para toda a equipa.</p>
+                            </div>
+                            <button class="botao botao--contorno" type="button" data-bs-toggle="collapse" data-bs-target="#mais-malhada" aria-expanded="false" aria-controls="mais-malhada">Saber mais <span class="visually-hidden">sobre: A Malhada foi para Lisboa</span></button>
+                        </article>
+                    </li>
+                </ul>
+                <p class="mt-4 small">Notícias fictícias, apresentadas como exemplo.</p>
+            </div>
+        </section>
+
+        <!-- ========== NEWSLETTER ========== -->
+        <section class="seccao pt-4" aria-labelledby="titulo-newsletter">
+            <div class="container">
+                <div class="cartao cartao--horizontal">
+                    <img class="cartao__imagem" src="../img/fotos/newsletter.png" alt="Gato bengal a olhar em frente, sobre fundo amarelo" width="550" height="395" loading="lazy">
+                    <div class="cartao__corpo">
+                        <h2 class="cartao__titulo mb-1" id="titulo-newsletter">Receba as novidades</h2>
+                        <p class="texto-grande">Uma vez por mês, sem spam.</p>
+                        <form class="campo" action="#" method="get">
+                            <label for="newsletter-email">Email</label>
+                            <input class="form-control mb-3" type="email" id="newsletter-email" name="email" placeholder="email@email.com" autocomplete="email" required>
+                            <button class="botao botao--primario" type="submit">Subscrever</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="rodape">
+        <div class="container">
+            <div class="row align-items-center gy-4 text-center">
+                <div class="col-lg-3 text-lg-start">
+                    <a href="../index.html" class="d-inline-block">
+                        <img class="logo-rodape so-claro" src="../img/logo/logo-completo-claro.svg"
+                            alt="Animais Como Nós — página inicial" width="200" height="78">
+                        <img class="logo-rodape so-escuro" src="../img/logo/logo-completo-escuro.svg"
+                            alt="Animais Como Nós — página inicial" width="200" height="78">
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <p class="rodape__texto">© 2026 Animais Como Nós<br>Projeto académico — website não
+                        oficial<br>Desenvolvido por Inês Azevedo</p>
+                </div>
+                <div class="col-lg-3 text-lg-end">
+                    <a class="botao botao--primario" href="https://www.animaiscomonos.org" target="_blank"
+                        rel="noopener">Website oficial <span class="visually-hidden">(abre numa nova janela)</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript do Bootstrap (menu de telemóvel e textos "Saber mais") -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Modo claro/escuro: aplica o modo guardado antes de a página aparecer -->
+    <script src="../js/tema.js"></script>
+</body>
+
+</html>
