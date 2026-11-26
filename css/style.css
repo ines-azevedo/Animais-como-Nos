@@ -632,6 +632,11 @@ strong {
   width: 200px;
 }
 
+/* Botão "Website oficial" */
+.rodape .botao {
+  min-width: 200px;
+}
+
 .rodape__texto {
   margin: 0;
   color: var(--cor-rodape-texto);
@@ -1007,8 +1012,96 @@ strong {
 /* Os cartões dos valores reutilizam .cartao--ajuda e .passo__numero */
 
 
+/* ---------- 14. Página Contactos ---------- */
+
+/* Caixa com email, telefone e localização */
+.caixa-contactos {
+  padding: 2.5rem 2.75rem;
+  border: var(--contorno);
+  border-radius: var(--raio);
+  color: var(--cor-destaque);
+  font-size: var(--tamanho-texto);
+  transition: var(--transicao-modo);
+}
+
+.caixa-contactos dt {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.caixa-contactos dd {
+  margin-bottom: 0.625rem;
+}
+
+.caixa-contactos a,
+.cartao--contacto a {
+  color: inherit;
+  overflow-wrap: anywhere;   /* os emails compridos partem de linha em vez de sair da caixa */
+}
+
+/* Formulário de contacto (os campos usam as regras .campo da secção 12) */
+.formulario {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.formulario__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;   /* "Apagar" à esquerda, "Enviar" à direita */
+  gap: 1rem;
+  margin-top: 3rem;   /* o mesmo espaço que entre os campos (gy-5) */}
+
+/* Listas de escolha (select) com a seta do site */
+.campo .form-select {
+  min-height: 50px;
+  padding: 0.6rem 3rem 0.6rem 1.75rem;
+  border: var(--contorno);
+  border-radius: var(--raio);
+  background-color: transparent;
+  background-image: url("../img/icones/seta-laranja.svg");
+  background-position: right 1.5rem center;
+  background-size: 12px 7px;
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: 1rem;
+  transition: var(--transicao-modo);
+}
+
+[data-tema="escuro"] .campo .form-select {
+  background-image: url("../img/icones/seta-verde.svg");
+}
+
+.campo .form-select option {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.campo .form-select:focus {
+  border-color: var(--cor-contorno);
+  box-shadow: 0 0 0 4px var(--cor-foco);
+}
+
+/* Caixa de texto da mensagem */
+.campo textarea.form-control {
+  min-height: 150px;
+}
+
+/* Cartões "Outros contactos" */
+.cartao--contacto {
+  padding: 2.5rem 1.75rem;
+  font-size: var(--tamanho-texto);
+}
+
+.cartao--contacto strong {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-weight: 700;
+}
+
+
 /* ==========================================================
-   14. Ecrãs maiores
+   15. Ecrãs maiores
    ========================================================== */
 
 /* A partir de 768px (tablet) */
