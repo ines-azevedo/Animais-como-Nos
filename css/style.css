@@ -32,6 +32,10 @@
   --cor-rodape-texto: var(--laranja);
   --cor-foco: var(--castanho);
   --cor-pilula: var(--azul);               /* pílula "Forma 1 de 4" */
+  --cor-missao-fundo: var(--laranja);      /* faixa "A nossa missão" */
+  --cor-missao-titulo: var(--bege);
+  --cor-missao-texto: #ffedbb;
+  --cor-missao-etiqueta: var(--castanho);
 
   /* Tipografia */
   --fonte: "Outfit", system-ui, sans-serif;
@@ -63,6 +67,10 @@
   --cor-rodape-texto: var(--bege);
   --cor-foco: var(--bege);
   --cor-pilula: var(--bege);
+  --cor-missao-fundo: var(--verde);
+  --cor-missao-titulo: var(--castanho);
+  --cor-missao-texto: var(--castanho);
+  --cor-missao-etiqueta: var(--laranja);
 }
 
 
@@ -906,6 +914,10 @@ strong {
   margin-bottom: 1rem;
 }
 
+.cartao--noticia .botao {
+  align-self: center;   /* botão "Saber mais" centrado no cartão */
+}
+
 /* Texto que aparece com "Saber mais" (collapse do Bootstrap) */
 .mais-texto {
   padding-top: 1rem;
@@ -947,8 +959,56 @@ strong {
 }
 
 
+/* ---------- 13. Página Sobre nós ---------- */
+
+/* Fotografia alta do topo */
+.foto--alta {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+  aspect-ratio: 550 / 822;
+  object-fit: cover;
+}
+
+/* Faixa "A nossa missão" (laranja no modo claro, verde no escuro) */
+.missao {
+  padding: 3rem 1.5rem;
+  border-radius: var(--raio);
+  background-color: var(--cor-missao-fundo);
+  text-align: center;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.missao__etiqueta {
+  margin-bottom: 1.5rem;
+  color: var(--cor-missao-etiqueta);
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.missao__titulo {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  color: var(--cor-missao-titulo);
+  font-size: var(--tamanho-titulo);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.missao__texto {
+  max-width: 59rem;
+  margin: 0 auto;
+  color: var(--cor-missao-texto);
+}
+
+/* Os cartões dos valores reutilizam .cartao--ajuda e .passo__numero */
+
+
 /* ==========================================================
-   13. Ecrãs maiores
+   14. Ecrãs maiores
    ========================================================== */
 
 /* A partir de 768px (tablet) */
@@ -1063,6 +1123,11 @@ strong {
 
   .cartao--horizontal .cartao__corpo {
     padding: 3rem;
+  }
+
+  /* Página Sobre nós */
+  .missao {
+    padding: 2.5rem 3rem 4rem;
   }
 
 }
