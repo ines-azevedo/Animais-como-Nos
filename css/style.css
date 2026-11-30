@@ -260,8 +260,16 @@ strong {
 .grupo-botoes {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;   /* telemóvel: botões ao centro */
   gap: 1rem;
   margin-top: 2rem;
+}
+
+/* Botão sozinho que fica centrado no telemóvel */
+.botao--centrar-movel {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
 }
 
 
@@ -522,7 +530,7 @@ strong {
 }
 
 .cartao__corpo .botao {
-  align-self: flex-start;
+  align-self: center;   /* telemóvel e tablet: "Conhecer" ao centro */
 }
 
 /* Etiquetas (espécie, sexo, idade, tipo de notícia) */
@@ -566,6 +574,10 @@ strong {
   flex-direction: column;
   align-items: flex-start;
   padding: 2.5rem 2.25rem;
+}
+
+.cartao--ajuda .botao {
+  align-self: center;   /* telemóvel e tablet: "Saber mais" ao centro */
 }
 
 .cartao--ajuda .texto-grande {
@@ -659,6 +671,7 @@ strong {
 
 /* Grupo de três rabiscos no topo da página */
 .grupo-rabiscos {
+  display: none;   /* escondido no telemóvel e no tablet; aparece a partir de 992px */
   position: relative;
   width: min(100%, 370px);
   aspect-ratio: 371 / 300;
@@ -823,6 +836,7 @@ strong {
 .lista-precisamos {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;   /* telemóvel e tablet: lista ao centro */
   gap: 1.25rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -1048,7 +1062,7 @@ strong {
 .formulario__botoes {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;   /* "Apagar" à esquerda, "Enviar" à direita */
+  justify-content: center;   /* telemóvel: "Apagar" e "Enviar" ao centro */
   gap: 1rem;
   margin-top: 3rem;   /* o mesmo espaço que entre os campos (gy-5) */}
 
@@ -1113,7 +1127,17 @@ strong {
   }
 
   .grupo-botoes {
+    justify-content: flex-start;
     gap: 3rem;
+  }
+
+  .botao--centrar-movel {
+    display: inline-flex;
+    margin-inline: 0;
+  }
+
+  .formulario__botoes {
+    justify-content: space-between;   /* "Apagar" à esquerda, "Enviar" à direita */
   }
 
   .noticia {
@@ -1164,6 +1188,21 @@ strong {
 
   .cartao--ajuda {
     padding: 3.125rem 2.3rem;
+  }
+
+  /* A partir de 992px os botões dos cartões voltam a ficar à esquerda */
+  .cartao__corpo .botao,
+  .cartao--ajuda .botao {
+    align-self: flex-start;
+  }
+
+  /* Grupo de rabiscos (Adotar e Como ajudar) e lista do que precisamos */
+  .grupo-rabiscos {
+    display: block;
+  }
+
+  .lista-precisamos {
+    justify-content: flex-start;
   }
 
   /* Rabiscos dos cartões de ajuda */
